@@ -41,8 +41,8 @@
         "description": "SpotVault saves playlists from Spotify, YouTube and SoundCloud as offline music on Windows, plays them with live lyrics, and sends them to your Android phone or iPhone over Wi-Fi. Free, local, no account.",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows, Android, iOS",
-        "softwareVersion": "2.5.0",
-        "downloadUrl": "https://github.com/sarathlal-12/spotvault/releases/tag/v2.5.0",
+        "softwareVersion": "3.0.0",
+        "downloadUrl": "https://github.com/sarathlal-12/spotvault/releases/tag/v3.0.0",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "author": { "@type": "Person", "name": "Sarath Lal", "url": "https://github.com/sarathlal-12" },
         "codeRepository": "https://github.com/sarathlal-12/spotvault"
@@ -55,7 +55,7 @@
           { "@type": "Question", "name": "The phone can't find my PC. What do I check?",
             "acceptedAnswer": { "@type": "Answer", "text": "Put both on the same Wi-Fi (not a guest network) and keep SpotVault open on the PC. Allow SpotVault on Private networks if Windows Firewall asks. Easiest: on the PC open Settings, Phone link, and scan the QR code from the phone's Sync tab." } },
           { "@type": "Question", "name": "How do I install the Android app?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Download SpotVault_v2.5.0.apk on your phone, open it, and allow installing apps from your browser or file manager when Android asks." } },
+            "acceptedAnswer": { "@type": "Answer", "text": "Download SpotVault_v3.0.0.apk on your phone, open it, and allow installing apps from your browser or file manager when Android asks." } },
           { "@type": "Question", "name": "Why isn't SpotVault on the App Store?",
             "acceptedAnswer": { "@type": "Answer", "text": "It's a free side project, so it's shared as an IPA you install yourself. AltStore signs the app with your own Apple ID and keeps it renewed." } },
           { "@type": "Question", "name": "How does Jam work?",
@@ -300,6 +300,23 @@
     @media (max-width: 900px) { .bento { grid-template-columns: 1fr; } .span2 { grid-column: auto; } }
     /* The glass effect (.fx .card) turned dark cards white in light mode; keep them dark. */
     .fx .card.dark { background: color-mix(in srgb, #111 90%, transparent); }
+    /* What's new (3.0) mock-ups */
+    .gl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: calc(100% - 24px); max-width: 520px; }
+    .gl-p { display: grid; justify-items: center; gap: 3px; padding: 16px 10px 14px; border-radius: 22px; border: 1px solid rgba(255,255,255,.24); color: #fff; text-align: center; font-size: 13px; line-height: 1.3; }
+    .gl-p b, .gl-p small { max-width: 100%; }
+    .gl-p small { color: rgba(255,255,255,.86); font-size: 12px; }
+    .gl-p i { width: 100%; height: 4px; border-radius: 9px; margin-top: 9px; background: linear-gradient(90deg, #fff 40%, rgba(255,255,255,.28) 40%); }
+    .gl-c { width: 64px; height: 64px; border-radius: 18px; margin-bottom: 9px; }
+    .gl-a { background: linear-gradient(165deg, #333B86, #6A3A85 55%, #7A2E50); } .gl-a .gl-c { background: linear-gradient(165deg, #3F5BFF, #A05BC0 50%, #FF4F77); }
+    .gl-b { background: linear-gradient(165deg, #1F5A55, #1F7050 55%, #1B5638); } .gl-b .gl-c { background: linear-gradient(165deg, #4FB3AE, #1DB67F 50%, #62F296); }
+    .gl-d { background: linear-gradient(165deg, #7A3218, #8A4A1C 55%, #6B4A16); } .gl-d .gl-c { background: linear-gradient(165deg, #FF4A1C, #FF9A4F 50%, #F8B42E); }
+    .ls { width: 100%; max-width: 250px; }
+    .ls small { color: var(--muted); font-size: 13px; }
+    .ls-t { font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
+    .ls-t span { font-size: 18px; letter-spacing: 0; color: var(--muted); }
+    .ls-b { display: flex; align-items: flex-end; gap: 7px; height: 92px; margin-top: 14px; }
+    .ls-b i { flex: 1; border-radius: 6px; background: currentColor; opacity: .28; } .ls-b i.on { opacity: 1; }
+    @media (max-width: 520px) { .gl { gap: 7px; } .gl-p { padding: 12px 6px 11px; border-radius: 18px; font-size: 12px; } .gl-c { width: 50px; height: 50px; border-radius: 14px; } }
     /* What's new (2.4) mock-ups */
     .new-chat { display: grid; gap: 10px; width: min(440px, 88%); }
     .new-chat .q { justify-self: end; background: #F2EFE8; color: #111; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 13px; font-weight: 600; max-width: 85%; }
@@ -446,14 +463,14 @@
     <!-- ================= HERO ================= -->
     <header class="hero" id="top">
       <div class="wrap">
-        <a class="badge" href="https://github.com/sarathlal-12/spotvault/releases/tag/v2.5.0"><i>2.5</i> Two-way sync, keeps playing, picks up where you left off</a>
+        <a class="badge" href="https://github.com/sarathlal-12/spotvault/releases/tag/v3.0.0"><i>3.0</i> Glass look, your listening, tougher downloads</a>
         <h1 class="two-tone">Your music. Offline.<br><span>On every device.</span></h1>
         <p class="lead">Search any song and save it, right on your phone. SpotVault plays it offline with live lyrics and lets you Jam with friends. No PC needed, no account, no ads.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get it for Android &amp; iPhone</a>
           <a class="btn btn-ghost" href="#windows">Also on Windows</a>
         </div>
-        <div class="hero-meta"><span><b>Free</b>, open source</span><span>Zero tracking</span><span>Version <b>2.5.0</b></span></div>
+        <div class="hero-meta"><span><b>Free</b>, open source</span><span>Zero tracking</span><span>Version <b>3.0.0</b></span></div>
 
         <div class="stage" aria-hidden="true">
           <div class="float f1" data-depth="0.35"><span class="ic" style="background:#E8F5EE;color:#2E9E5B"><svg><use href="#i-check"/></svg></span><span><b>Saved</b><small>Midnight Drive · 4.1 MB</small></span></div>
@@ -485,9 +502,62 @@
       </div>
     </header>
 
-    <!-- ================= WHAT'S NEW (2.4) ================= -->
+    <!-- ================= WHAT'S NEW (3.0) ================= -->
+    <section id="new" aria-labelledby="newH30">
+      <div class="wrap">
+        <p class="eyebrow rv">What's new in 3.0</p>
+        <h2 class="two-tone rv" id="newH30">A new look. <span>And a look back at your music.</span></h2>
+        <div class="bento">
+          <article class="card dark span2 rv">
+            <div class="vis" style="height:250px">
+              <div class="gl" role="img" aria-label="The Glass look: see-through panels over a violet and pink glow, a green glow and an orange glow, one for each song's cover">
+                <div class="gl-p gl-a"><span class="gl-c"></span><b>Slow Motion</b><small>Low Tide</small><i></i></div>
+                <div class="gl-p gl-b"><span class="gl-c"></span><b>Neon Rain</b><small>Mira Vale</small><i></i></div>
+                <div class="gl-p gl-d"><span class="gl-c"></span><b>Golden Hour</b><small>Juno Bay</small><i></i></div>
+              </div>
+            </div>
+            <h3>Glass</h3>
+            <p>A new look with see-through panels over a soft glow taken from the cover of the song that's playing. New song, new colours. It comes in dark and light, on phones and Windows. Pick it in Studio → Look, or in Settings on Windows.</p>
+          </article>
+          <article class="card rv">
+            <div class="vis" style="height:250px">
+              <div class="ls" role="img" aria-label="Example: 5 hours 12 minutes in the last 7 days, with a bar for each day">
+                <small>Last 7 days</small>
+                <div class="ls-t">5 h 12 <span>min</span></div>
+                <div class="ls-b"><i style="height:56%"></i><i style="height:85%"></i><i style="height:46%"></i><i class="on" style="height:100%"></i><i style="height:66%"></i><i style="height:95%"></i><i style="height:64%"></i></div>
+              </div>
+            </div>
+            <h3>Your listening</h3>
+            <p>See your time, top songs, artists and genres for today, 7 days, this month, this year or all time. A song counts after 20 seconds, so skips don't.</p>
+          </article>
+          <article class="card rv">
+            <div class="vis" style="height:190px">
+              <div class="chips" style="justify-content:center">
+                <span class="chip">Top artist · Night Cassette</span>
+                <span class="chip">Top genre · Synthwave</span>
+                <span class="chip tag-ok">Share as image</span>
+              </div>
+            </div>
+            <h3>Share it as a picture</h3>
+            <p>Turn your listening into a picture. Share it from your phone, or save it on Windows.</p>
+          </article>
+          <article class="card span2 rv">
+            <div class="vis" style="height:190px">
+              <div class="tq">
+                <div><small>↻</small><span class="cov g1"></span>Blocked? Trying another way</div>
+                <div class="on"><small>▶</small><span class="cov g3"></span>Another version: listen first</div>
+                <div><small>✓</small><span class="cov g4"></span>Saved to your playlist</div>
+              </div>
+            </div>
+            <h3>Phone downloads that don't give up so easily</h3>
+            <p>When YouTube refuses a song, your phone tries again with fresh links and another route, no PC needed. If the song still can't be downloaded, SpotVault looks for another upload of it. Listen first, then keep it or leave it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= WHAT'S NEW (2.5) ================= -->
-    <section id="new" aria-labelledby="newH25">
+    <section id="new25" aria-labelledby="newH25">
       <div class="wrap">
         <p class="eyebrow rv">What's new in 2.5</p>
         <h2 class="two-tone rv" id="newH25">Your music, everywhere. <span>And it never just stops.</span></h2>
@@ -634,7 +704,7 @@
               <span class="num">02 · PLAY</span>
               <h3>A calm player that feels premium.</h3>
               <p>The cover breathes in a soft wavy frame while a thin ring fills as the song plays. Queue, A-B loop, sleep timer and sound tools sit one tap away.</p>
-              <ul><li>"Play next" really plays next</li><li>Minimal or the classic Crimson look, light or dark</li></ul>
+              <ul><li>"Play next" really plays next</li><li>Four looks: Minimal, Glass, Cloud and Crimson, light or dark</li></ul>
             </div>
             <div class="step" data-screen="2">
               <span class="num">03 · SING</span>
@@ -828,32 +898,32 @@
     <section id="download" aria-labelledby="dlH">
       <div class="wrap">
         <p class="eyebrow rv">Download</p>
-        <h2 class="two-tone rv" id="dlH">Get SpotVault 2.5. <span>It's free.</span></h2>
+        <h2 class="two-tone rv" id="dlH">Get SpotVault 3.0. <span>It's free.</span></h2>
         <p class="lead rv" style="margin-top:16px">The phone app is all you need. Add the Windows app for big playlist syncs and listening on your PC. Already have it? Press Check for updates.</p>
         <div class="dl">
           <article class="card rv">
             <div class="plat"><svg aria-hidden="true"><use href="#i-android"/></svg></div>
             <h3>Android</h3><p>Search, save, play and Jam. No PC needed.</p>
-            <dl><dt>Version</dt><dd>2.5.0</dd><dt>File</dt><dd>App package (.apk)</dd><dt>Needs</dt><dd>Android phone</dd></dl>
-            <a class="btn btn-primary" href="https://github.com/sarathlal-12/spotvault/releases/download/v2.5.0/SpotVault_v2.5.0.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download APK</a>
+            <dl><dt>Version</dt><dd>3.0.0</dd><dt>File</dt><dd>App package (.apk)</dd><dt>Needs</dt><dd>Android phone</dd></dl>
+            <a class="btn btn-primary" href="https://github.com/sarathlal-12/spotvault/releases/download/v3.0.0/SpotVault_v3.0.0.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download APK</a>
             <p class="note">Allow "install unknown apps" when Android asks.</p>
           </article>
           <article class="card rv">
             <div class="plat"><svg aria-hidden="true"><use href="#i-apple"/></svg></div>
             <h3>iPhone</h3><p>Search, save, play and Jam. No PC needed.</p>
-            <dl><dt>Version</dt><dd>2.5.0</dd><dt>File</dt><dd>Unsigned app (.ipa)</dd><dt>Needs</dt><dd>AltStore, iOS 15+</dd></dl>
-            <a class="btn btn-primary" href="https://github.com/sarathlal-12/spotvault/releases/download/v2.5.0/SpotVault_v2.5.0_unsigned.ipa"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download IPA</a>
+            <dl><dt>Version</dt><dd>3.0.0</dd><dt>File</dt><dd>Unsigned app (.ipa)</dd><dt>Needs</dt><dd>AltStore, iOS 15+</dd></dl>
+            <a class="btn btn-primary" href="https://github.com/sarathlal-12/spotvault/releases/download/v3.0.0/SpotVault_v3.0.0_unsigned.ipa"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download IPA</a>
             <p class="note">Not on the App Store. <a href="#iphone">How to install it</a></p>
           </article>
           <article class="card rv">
             <div class="plat"><svg aria-hidden="true"><use href="#i-win"/></svg></div>
             <h3>Windows</h3><p>For big playlist syncs and listening on your PC.</p>
-            <dl><dt>Version</dt><dd>2.5.0</dd><dt>File</dt><dd>Installer (.exe)</dd><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></dl>
-            <a class="btn btn-primary" href="https://github.com/sarathlal-12/spotvault/releases/download/v2.5.0/SpotVault_Setup_v2.5.0.exe"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download for Windows</a>
+            <dl><dt>Version</dt><dd>3.0.0</dd><dt>File</dt><dd>Installer (.exe)</dd><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></dl>
+            <a class="btn btn-primary" href="https://github.com/sarathlal-12/spotvault/releases/download/v3.0.0/SpotVault_Setup_v3.0.0.exe"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download for Windows</a>
             <p class="note">Allow SpotVault on Private networks if Windows Firewall asks.</p>
           </article>
         </div>
-        <p class="rv" style="text-align:center;color:var(--muted);font-size:14px;margin-top:22px">Latest: v2.5.0 · <a href="https://github.com/sarathlal-12/spotvault/releases">All versions &amp; release notes</a></p>
+        <p class="rv" style="text-align:center;color:var(--muted);font-size:14px;margin-top:22px">Latest: v3.0.0 · <a href="https://github.com/sarathlal-12/spotvault/releases">All versions &amp; release notes</a></p>
       </div>
     </section>
 
@@ -899,6 +969,8 @@
           <details class="rv"><summary>What can "What's this song?" hear?</summary><p>On every device it can listen through the microphone. Android and Windows can also hear what's playing on the device itself, like a video or another app (Android asks for permission first, and some apps block it). iPhone only allows the microphone.</p></details>
           <details class="rv"><summary>How does "one copy per song" save space?</summary><p>When a song is in several playlists, SpotVault keeps one file and shows it in each playlist folder (a Windows hard link). Delete it from one playlist and it stays in the others. Your phone stores it once too, and if you use the phone on its own, Sync → More → Clean up duplicates merges copies on the phone (including songs that came from the PC), with no PC needed. Exact copies are linked automatically; for the same song downloaded twice, Settings → Duplicate songs lets you choose which copy to keep, and the other goes to the Recycle Bin.</p></details>
           <details class="rv"><summary>Do songs I save on my phone reach my PC?</summary><p>Yes, since 2.5. When you sync, songs you saved on the phone are copied to your PC into the same playlists, and the phone still keeps one copy. You can turn it off in Sync → More → Send phone songs to PC.</p></details>
+          <details class="rv"><summary>What does "Your listening" send online?</summary><p>Your listening history stays on your device. To find genres, SpotVault looks up the song and artist name of songs you play in Apple's music search. The country you picked for charts goes along with it, and nothing else about your listening.</p></details>
+          <details class="rv"><summary>What happens when YouTube blocks a download?</summary><p>Since 3.0 the phone tries again with fresh links and another route. If the song still can't be downloaded, it looks for another version you can listen to before saving. YouTube can still block some songs for a while, so try those again later.</p></details>
           <details class="rv"><summary>Why does music keep playing after my playlist ends?</summary><p>Keep playing (new in 2.5) follows the end of a song, playlist or chart with similar songs from your library: the same artist first, then songs from the same playlists. Turn it off in Studio → Keep playing.</p></details>
           <details class="rv"><summary>How do I update?</summary><p>SpotVault tells you when an update is ready: press Check for updates on Windows (Settings → Updates) or on the phone (Sync → More). On iPhone, AltStore shows the update. Updating keeps your playlists, songs and settings.</p></details>
           <details class="rv"><summary>Does it work in the car?</summary><p>Yes. Car mode in Studio gives you big buttons. On Android Auto, SpotVault shows your playlists on the car screen. Over Bluetooth and CarPlay, the song and controls show like any music app.</p></details>
@@ -916,7 +988,7 @@
           <h2 id="ctaH">Take your music offline today.</h2>
           <div class="hero-ctas" style="justify-content:flex-start">
             <a class="btn btn-primary" href="#download"><svg aria-hidden="true"><use href="#i-dl"/></svg>Get the app</a>
-            <a class="btn btn-ghost" href="https://github.com/sarathlal-12/spotvault/releases/download/v2.5.0/SpotVault_Setup_v2.5.0.exe">Windows</a>
+            <a class="btn btn-ghost" href="https://github.com/sarathlal-12/spotvault/releases/download/v3.0.0/SpotVault_Setup_v3.0.0.exe">Windows</a>
           </div>
         </div>
         <div class="phone" id="ctaPhone" aria-hidden="true">
