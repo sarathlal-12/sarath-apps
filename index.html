@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sarath Lal · Apps</title>
-  <meta name="description" content="Free apps by Sarath Lal: SpotVault keeps your music offline, AirBridge plays your phone's sound on your PC, .light puts a Dynamic Island on Windows, Byterake frees up disk space safely, Utter types what you say, offline, and Sensiloop shows what your PC hardware is doing.">
+  <meta name="description" content="Free apps by Sarath Lal: SpotVault keeps your music offline, AirBridge plays your phone's sound on your PC, .light puts a Dynamic Island on Windows, Byterake frees up disk space safely, Utter types what you say, offline, and Sensiloop shows what your PC hardware is doing. Plus Shuttle Clash, a free badminton game in your browser.">
   <meta name="theme-color" content="#0E0E0F">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="canonical" href="https://sarath-apps.vercel.app/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sarath-apps.vercel.app/">
   <meta property="og:title" content="Sarath Lal · Apps">
-  <meta property="og:description" content="SpotVault, AirBridge, .light, Byterake, Utter and Sensiloop: small free apps that fix everyday annoyances.">
+  <meta property="og:description" content="SpotVault, AirBridge, .light, Byterake, Utter and Sensiloop: small free apps that fix everyday annoyances. Plus Shuttle Clash, a badminton game.">
   <meta property="og:image" content="https://sarath-apps.vercel.app/og.png">
 
   <script>
@@ -40,7 +40,7 @@
     "top": "Small apps. Big fixes.",
     "kicker": "A few small fixes on the way",
     "title": "Gathering <em>your apps.</em>",
-    "sub": "Six little apps, zero accounts. Your next favourite tool is almost ready.",
+    "sub": "Six little apps and a game, zero accounts. Your next favourite is almost ready.",
     "status": "Setting up the shelf…",
     "cards": [
       {
@@ -78,6 +78,13 @@
         "title": "Sensiloop",
         "sub": "See what your PC is doing",
         "accent": "#2DD4BF"
+      },
+      {
+        "icon": "/shuttle-clash/icon.png",
+        "title": "Shuttle Clash",
+        "sub": "Badminton in your browser",
+        "accent": "#FF7A1A",
+        "kicker": "Free game"
       }
     ]
   },
@@ -102,6 +109,14 @@
       "sub": "A Dynamic Island for Windows",
       "accent": "#30D158",
       "foot": "Windows"
+    },
+    {
+      "icon": "/shuttle-clash/icon.png",
+      "title": "Shuttle Clash",
+      "sub": "Badminton in your browser",
+      "accent": "#FF7A1A",
+      "kicker": "Free game",
+      "foot": "Browser"
     },
     {
       "icon": "/byterake/icon.png",
@@ -246,6 +261,7 @@
     "href": "#apps",
     "hideIn": [
       "#apps",
+      "#games",
       "#demo",
       "#about"
     ]
@@ -329,6 +345,19 @@
     @keyframes slide { to { transform: translateX(-50%); } }
     @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
 
+    /* games */
+    .q-sheet-wrap { overflow-y: clip; }
+    .games-h { max-width: 760px; } .games-h h2 { font-size: clamp(44px, 6.4vw, 88px); } .games-h h2 em { color: var(--grey); }
+    .games-h p:last-child { color: var(--muted); font-size: 18px; max-width: 520px; margin: 18px 0 0; }
+    .games-in { display: grid; grid-template-columns: 1.75fr 1fr; gap: 26px; margin-top: 38px; align-items: stretch; }
+    .games-v { align-self: center; padding: 7px; border-radius: 30px; background: linear-gradient(145deg, #2A2A2C, #0B0B0C); border: 1px solid var(--line); box-shadow: 0 40px 110px -40px rgba(255,122,26,.55); }
+    .games-v video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 23px; background: #0B0E1D; }
+    .games-f { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; }
+    .games-f li { padding: 11px 0; border-top: 1px solid var(--line); } .games-f li:first-child { border: 0; }
+    .games-f b { display: block; font: 400 25px/1.1 "Instrument Serif", Georgia, serif; } .games-f span { color: var(--muted); font-size: 14.5px; }
+    .games-c { justify-content: flex-start; } .btn-game { background: #FF7A1A; color: #1A0D02; }
+    @media (max-width: 860px) { .games-in { grid-template-columns: 1fr; } .games-c { justify-content: center; } }
+
     /* numbers */
     .sec { padding-top: 110px; }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -360,6 +389,7 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.6A1 1 0 0 0 7 4.5z"/></symbol>
     <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.7 9.7 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
@@ -368,7 +398,7 @@
   <header class="top">
     <div class="top-in">
       <a class="me" href="/"><i>SL</i>Sarath Lal</a>
-      <nav class="links" aria-label="Main"><a href="#apps">Apps</a><a href="#demo">Demo</a><a href="#about">About</a><a href="https://github.com/sarathlal-12">GitHub</a></nav>
+      <nav class="links" aria-label="Main"><a href="#apps">Apps</a><a href="#games">Games</a><a href="#demo">Demo</a><a href="#about">About</a><a href="https://github.com/sarathlal-12">GitHub</a></nav>
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark">
         <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
@@ -379,7 +409,7 @@
     <section class="q-hero">
       <div class="q-float" data-q-float></div>
       <div class="q-hero-in">
-        <p class="q-kick fade" style="--dl:.1s">Sarath Lal · 6 free apps</p>
+        <p class="q-kick fade" style="--dl:.1s">Sarath Lal · 6 free apps and a game</p>
         <h1 class="q-giant" aria-label="Small apps. Big fixes.">
           <span class="ln" aria-hidden="true"><span style="--d:.15s">Small apps.</span></span>
           <span class="ln" aria-hidden="true"><span style="--d:.3s"><em>Big fixes.</em></span></span>
@@ -412,8 +442,34 @@
         <li><a href="/byterake/">Byterake: free up disk space, safely</a></li>
         <li><a href="/utter/">Utter: talk, it types, offline</a></li>
         <li><a href="/sensiloop/">Sensiloop: see what your PC is really doing</a></li>
+        <li><a href="/shuttle-clash/">Shuttle Clash: a badminton game in your browser</a></li>
       </ul>
     </noscript>
+
+    <!-- Games live here, apart from the apps. -->
+    <section class="wrap sec games" id="games">
+      <div class="games-h rv"><p class="q-kick">And a game</p><h2>Shuttle Clash. <em>Badminton, turned up.</em></h2>
+        <p>A fast badminton game in your browser. Play friends online or take on the CPU. No download, no account.</p></div>
+      <div class="games-in">
+        <div class="games-v rv">
+          <video controls playsinline preload="metadata" poster="/shuttle-clash/clip-cover.jpg" width="1280" height="720" aria-label="25 seconds of Shuttle Clash gameplay, music only">
+            <source src="/shuttle-clash/clip.mp4" type="video/mp4">
+          </video>
+        </div>
+        <ul class="games-f">
+          <li class="rv"><b>Online rooms</b><span>1v1, 2v2 or a knockout tournament. Send a link and play.</span></li>
+          <li class="rv"><b>12 powers</b><span>Drop a meteor, freeze your opponent, split the shuttle.</span></li>
+          <li class="rv"><b>CPU ladder</b><span>Six opponents, from Rookie Ray to The Champ.</span></li>
+          <li class="rv"><b>5 courts</b><span>Arena, night, beach, rooftop and rain.</span></li>
+          <li class="rv"><b>Drills and tutorial</b><span>Learn every shot, then try to last in Survival.</span></li>
+          <li class="rv"><b>Line challenge</b><span>Bad call? Challenge it and watch the replay.</span></li>
+        </ul>
+      </div>
+      <div class="ctas games-c">
+        <a class="btn btn-game" href="https://shuttle-clash.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Play now</a>
+        <a class="btn btn-ghost" href="/shuttle-clash/">More about the game</a>
+      </div>
+    </section>
 
     <div data-q="phone"></div>
 
@@ -422,7 +478,7 @@
         <div class="stat rv"><b data-count="6">6</b><span>apps, and counting</span></div>
         <div class="stat rv"><b>0</b><span>accounts to sign up for</span></div>
         <div class="stat rv"><b>$0</b><span>to download and use</span></div>
-        <div class="stat rv"><b data-count="100">100%</b><span>source on GitHub</span></div>
+        <div class="stat rv"><b data-count="100">100%</b><span>of the apps' source on GitHub</span></div>
       </div>
     </section>
 
@@ -430,7 +486,7 @@
       <div class="about rv">
         <p class="eyebrow">About</p>
         <h2>Hi, I'm Sarath. <em>I build the small tools I wish I already had.</em></h2>
-        <p>When something on my phone or PC annoys me, I make an app that fixes it, then share it for free. Everything runs on your own devices, and all the code is on GitHub.</p>
+        <p>When something on my phone or PC annoys me, I make an app that fixes it, then share it for free. The apps run on your own devices, and their code is on GitHub. Between apps, I made a badminton game.</p>
         <a class="btn btn-primary" href="https://github.com/sarathlal-12"><svg aria-hidden="true"><use href="#i-gh"/></svg>Follow on GitHub</a>
       </div>
     </section>

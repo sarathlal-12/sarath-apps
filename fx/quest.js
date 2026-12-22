@@ -45,9 +45,17 @@
       '<div class="q-fan">' + L.cards.map(card).join('') + '</div></div>' +
       '<div class="q-load-bot"><div class="q-load-row"><span>' + esc(L.status) + '</span><span class="q-load-n"><b>0</b> / 100</span></div>' +
       '<div class="q-bars">' + new Array(7).join('<i><u></u></i>') + '</div></div></div>');
+    var fan = [].slice.call(el.querySelectorAll('.q-fan .q-card')), fn = fan.length;
     document.body.appendChild(el);
+    if (fn > 4) {   // quest.css places up to 4 cards; spread more of them evenly inside the screen
+      var fw = fan[0].offsetWidth, st = Math.min(56, (innerWidth - 60 - fw) / (fn - 1) / fw * 100);
+      fan.forEach(function (c, i) {
+        var o = i - (fn - 1) / 2;
+        c.style.setProperty('--x', (-50 + o * st).toFixed(1) + '%'); c.style.setProperty('--r', (o * 4).toFixed(1) + 'deg'); c.style.animationDelay = (0.15 + i * 0.08).toFixed(2) + 's';
+      });
+    }
     root.classList.add('q-lock');
-    var num = el.querySelector('b'), bars = el.querySelectorAll('.q-bars u'), t0 = performance.now(), D = 1900, ended = false;
+    var num = el.querySelector('.q-load-n b'), bars = el.querySelectorAll('.q-bars u'), t0 = performance.now(), D = 1900, ended = false;
     function finish() {
       if (ended) return; ended = true;
       el.classList.add('done'); root.classList.remove('q-lock');
@@ -198,6 +206,16 @@
     'sl-tray': '<div class="sc-c sc-up" ' + at(22, 18, 56) + '><div class="sc-head"><span><span class="sc-dot pulse"></span> Logging in the tray</span><small>45 MB</small></div>' +
       '<div class="sc-bar"><i class="sc-fill" style="--w:12%;--d:.5s"></i></div><small class="sc-mut">History kept for 7 days</small></div>' +
       '<span class="sc-p sc-pop" ' + at(52, 72, 0, '--d:1s') + '>Quit from the tray to stop</span>',
+    // Shuttle Clash
+    'sh-room': '<div class="sc-c sc-up" ' + at(10, 14, 50) + '><div class="sc-head"><span>Room KITE</span><small>2v2</small></div>' +
+      '<div class="sh-seats"><i style="--p:#FF7A1A">S</i><i style="--p:#FF7A1A">M</i><b>vs</b><i style="--p:#22D3C5">A</i><i style="--p:#22D3C5" class="sc-pop late">J</i></div><small class="sc-mut">8 can watch</small></div>' +
+      '<span class="sc-p sc-pop" ' + at(48, 60, 0, '--d:.9s') + '><span class="sc-dot"></span> Link sent. Everyone is in.</span>',
+    'sh-ladder': '<div class="sh-steps">' + ['Ray', 'Dash', 'Vexa', 'Blaze', 'Titan', 'Champ'].map(function (n, i) { return '<span class="sc-up" style="--h:' + (22 + i * 11) + '%;--d:' + (i * 0.12).toFixed(2) + 's"' + (i < 3 ? ' data-won' : '') + '>' + n + '</span>'; }).join('') + '</div>' +
+      '<span class="sc-p sc-pop" ' + at(7, 10, 0, '--d:1.1s') + '>Next up: Blaze</span>',
+    'sh-drill': '<div class="sh-court"><i class="sh-net"></i><i class="sh-zone"></i></div><i class="sh-fly"></i>' +
+      '<span class="sc-p sc-pop" ' + at(7, 10, 0, '--d:.5s') + '>Smash targets</span><span class="sc-p sc-pop" ' + at(74, 10, 0, '--d:.9s') + '>Score 14</span>',
+    'sh-call': '<div class="sh-line"><i></i></div><div class="sc-c sc-up" ' + at(9, 14, 34) + '><div class="sc-head"><span>Line judge</span></div><b class="sc-big sh-out">OUT</b></div>' +
+      '<div class="sc-c sc-pop" ' + at(56, 14, 34, '--d:1.1s') + '><div class="sc-head"><span>Replay</span></div><b class="sc-big sh-in">IN</b></div>',
   };
 
   // ---------------- sliding sheet ----------------

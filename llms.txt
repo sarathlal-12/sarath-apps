@@ -73,3 +73,13 @@
 - Downloads (v1.0.0): https://github.com/sarathlal-12/sensiloop/releases/tag/v1.0.0
 - Price: free, MIT license. No account; nothing leaves the PC.
 - Platforms: Windows 10 and 11, 64-bit (installer, includes everything it needs).
+
+# Shuttle Clash
+
+> Free side-view 2D badminton game that runs in the browser. Online rooms by link or 4-letter code (1v1, 2v2, knockout tournament, up to 8 watchers), matches against the CPU on three levels, a 6-opponent CPU ladder, 12 powers (optional), 5 courts, 6 practice drills, a tutorial, and a line challenge with replay. Keyboard, touch or controller.
+
+- Website: https://sarath-apps.vercel.app/shuttle-clash/
+- Play: https://shuttle-clash.pages.dev/
+- Price: free. No download and no account.
+- Platforms: any modern web browser on PC or phone (landscape).
+- Author: Sarath Lal (https://github.com/sarathlal-12)

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-fx-icon="/shuttle-clash/icon.png" data-fx-object="shuttle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shuttle Clash: badminton in your browser</title>
+  <meta name="description" content="Shuttle Clash is a free badminton game in your browser. Play friends online in 1v1, 2v2 or a tournament, climb a 6-player CPU ladder, and use 12 powers on 5 courts. No download, no account.">
+  <meta name="theme-color" content="#ECEAE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E0F" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="/shuttle-clash/icon.png">
+  <link rel="canonical" href="https://sarath-apps.vercel.app/shuttle-clash/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sarath-apps.vercel.app/shuttle-clash/">
+  <meta property="og:title" content="Shuttle Clash: badminton in your browser">
+  <meta property="og:description" content="Smash, jump and use powers. Online with friends or against the CPU. Free, no download.">
+  <meta property="og:image" content="https://sarath-apps.vercel.app/shuttle-clash/clip-cover.jpg">
+  <meta property="og:site_name" content="Sarath Lal · Apps">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Shuttle Clash",
+  "url": "https://sarath-apps.vercel.app/shuttle-clash/",
+  "image": "https://sarath-apps.vercel.app/shuttle-clash/icon.png",
+  "description": "Shuttle Clash is a free badminton game in your browser. Play friends online in 1v1, 2v2 or a tournament, climb a 6-player CPU ladder, and use 12 powers on 5 courts. No download, no account.",
+  "genre": "Sports",
+  "gamePlatform": [
+    "Web browser"
+  ],
+  "playMode": [
+    "SinglePlayer",
+    "MultiPlayer"
+  ],
+  "applicationCategory": "Game",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Sarath Lal",
+    "url": "https://github.com/sarathlal-12"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Shuttle Clash gameplay",
+  "description": "25 seconds of Shuttle Clash: jump smashes, powers and doubles on five courts.",
+  "thumbnailUrl": "https://sarath-apps.vercel.app/shuttle-clash/clip-cover.jpg",
+  "contentUrl": "https://sarath-apps.vercel.app/shuttle-clash/clip.mp4",
+  "uploadDate": "2026-12-22",
+  "duration": "PT25S"
+}
+  </script>
+
+  <script>
+    var t = null; try { t = localStorage.getItem('sv-theme'); } catch (e) {} document.documentElement.dataset.theme = (t === 'light' || t === 'dark') ? t : 'dark';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Same look as the other app pages, with Shuttle Clash's orange accent. */
+    :root {
+      --bg: #ECEAE6; --surface: #FFFFFF; --card: #F6F5F2;
+      --text: #111111; --muted: #66635E; --grey: #8C8984; --line: rgba(0,0,0,0.09);
+      --accent: #B94A06; --accent-ink: #FFFFFF; --ink: #111111; --ink-text: #F2EFE8;
+      --shadow: 0 24px 60px rgba(17,17,17,0.12); --shadow-sm: 0 10px 28px rgba(17,17,17,0.08);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0E0E0F; --surface: #1C1C1E; --card: #19191B;
+        --text: #F2EFE8; --muted: #A09C96; --grey: #77736E; --line: rgba(255,255,255,0.1);
+        --accent: #FF8A33; --accent-ink: #1A0D02; --ink: #F2EFE8; --ink-text: #111111;
+        --shadow: 0 24px 60px rgba(0,0,0,0.5); --shadow-sm: 0 10px 28px rgba(0,0,0,0.35);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0E0E0F; --surface: #1C1C1E; --card: #19191B;
+      --text: #F2EFE8; --muted: #A09C96; --grey: #77736E; --line: rgba(255,255,255,0.1);
+      --accent: #FF8A33; --accent-ink: #1A0D02; --ink: #F2EFE8; --ink-text: #111111;
+      --shadow: 0 24px 60px rgba(0,0,0,0.5); --shadow-sm: 0 10px 28px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.55; overflow-x: hidden; }
+    a { color: inherit; }
+    img, svg { display: block; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--ink-text); padding: 8px 14px; border-radius: 99px; z-index: 99; }
+    .skip:focus { left: 12px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.08; margin: 0; }
+    h2 { font-size: clamp(32px, 4.6vw, 50px); font-weight: 700; }
+    h2 span { color: var(--grey); }
+    .lead { color: var(--muted); font-size: 17px; max-width: 560px; }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    section { padding: 100px 0; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--ink); color: var(--ink-text); box-shadow: var(--shadow-sm); }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* nav */
+    .nav { position: sticky; top: 14px; z-index: 50; padding: 0 20px; }
+    .nav-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 10px 10px 10px 16px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 78%, transparent); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -0.02em; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; }
+    .brand span span { color: var(--grey); }
+    .nav-links { display: flex; gap: 6px; margin-left: auto; }
+    .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); padding: 8px 12px; border-radius: 99px; }
+    .nav-links a:hover { color: var(--text); background: var(--card); }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; flex: none; }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .theme-toggle .moon { display: none; }
+    :root[data-theme="light"] .theme-toggle .sun { display: none; }
+    :root[data-theme="light"] .theme-toggle .moon { display: block; }
+    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .theme-toggle .sun { display: none; } :root:not([data-theme="dark"]) .theme-toggle .moon { display: block; } }
+    .nav .btn { height: 44px; padding: 0 20px; }
+    @media (max-width: 860px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+
+    /* hero */
+    .hero { padding: 76px 20px 30px; text-align: center; }
+    .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); margin-bottom: 26px; }
+    .back:hover { color: var(--text); }
+    .hero h1 { font-size: clamp(42px, 7vw, 82px); font-weight: 800; }
+    .hero h1 span { color: var(--grey); }
+    .hero .lead { margin: 22px auto 30px; font-size: 18px; }
+    .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .meta { margin-top: 18px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+    .meta b { color: var(--text); font-weight: 600; }
+
+    /* the gameplay clip */
+    .clip { max-width: 1000px; margin: 56px auto 0; padding: 8px; border-radius: 30px; background: linear-gradient(145deg, #2A2A2C, #0B0B0C); box-shadow: var(--shadow); }
+    .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 23px; background: #0B0E1D; }
+    .clip-note { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+    @media (max-width: 600px) { .clip { padding: 5px; border-radius: 20px; } .clip video { border-radius: 15px; } }
+
+    /* reveal */
+    .motion .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+    .motion .rv.in { opacity: 1; transform: none; }
+
+    /* features */
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow-sm); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card h3 { font-size: 21px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+    .ic { width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
+    .ic svg { width: 22px; height: 22px; }
+    @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr; } }
+
+    /* two guides */
+    .guides { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 44px; }
+    .guide h3 { display: flex; align-items: center; gap: 12px; font-size: 24px; margin-bottom: 6px; }
+    .guide h3 svg { width: 26px; height: 26px; }
+    .guide .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    .guide ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+    .guide li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; font-size: 15px; }
+    .guide li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--ink-text); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    .guide b { font-weight: 600; }
+    @media (max-width: 900px) { .guides { grid-template-columns: 1fr; } }
+
+    /* powers and courts (dark band) */
+    .band { background: #0E0E0F; color: #F2EFE8; border-radius: 40px; margin: 0 14px; }
+    .band h2 span { color: #77736E; }
+    .band .lead { color: #A09C96; margin: 16px 0 0; }
+    .powers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+    .power { border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 18px; background: #151516; }
+    .power b { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+    .power b::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--p); box-shadow: 0 0 12px var(--p); flex: none; }
+    .power p { margin: 7px 0 0; color: #A09C96; font-size: 13.5px; }
+    .rungs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 44px 0 0; padding: 0; list-style: none; align-items: end; }
+    .rungs li { border-radius: 20px; padding: 18px 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-height: calc(120px + var(--i) * 18px); display: flex; flex-direction: column; }
+    .rungs b { font-size: 16px; } .rungs small { color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 6px; }
+    .rungs i { margin-top: auto; padding-top: 10px; font: 400 34px/1 "Instrument Serif", serif; color: var(--accent); }
+    @media (max-width: 900px) { .powers { grid-template-columns: 1fr 1fr; } .band { margin: 0 8px; border-radius: 28px; } .rungs { grid-template-columns: 1fr 1fr; } .rungs li { min-height: 140px; } }
+    kbd { font: 600 12.5px/1 Inter, sans-serif; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--line); border-bottom-width: 2px; background: var(--card); white-space: nowrap; }
+
+    section.wrap:not(.hero) { padding-top: 96px; }
+    .band { margin-top: 96px; }
+    footer { padding-top: 96px; }
+
+    .q-sheet-wrap { overflow-y: clip; }
+    .nav .btn, .brand { white-space: nowrap; }
+    @media (max-width: 480px) { .nav { padding: 0 12px; } .nav-in { gap: 8px; padding-left: 12px; } .brand { font-size: 16px; gap: 8px; } .nav .btn { padding: 0 16px; } .nav .btn svg { display: none; } }
+
+    /* play */
+    .play { text-align: center; }
+    .play .lead { margin: 16px auto 28px; }
+    /* faq */
+    .faq { max-width: 820px; margin: 40px auto 0; display: grid; gap: 10px; }
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px; transition: box-shadow .3s; }
+    details[open] { box-shadow: var(--shadow-sm); }
+    summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--muted); transition: transform .3s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 0 0 20px; color: var(--muted); }
+
+    footer { padding: 60px 0 40px; color: var(--muted); font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
+    .center { text-align: center; } .center .lead { margin: 16px auto 0; }
+  </style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="/fx/fx.css">
+  <script type="application/json" id="fx-cfg">{"accent": "#FF7A1A", "loader": {"top": "Badminton, turned up.", "kicker": "Your court is almost ready", "title": "Tightening <em>the strings.</em>", "sub": "Smashes, powers and online rooms, right in your browser.", "status": "Setting up the net…", "cards": [{"icon": "/shuttle-clash/icon.png", "title": "Shuttle Clash", "sub": "Badminton in your browser", "kicker": "Free game", "foot": "Play"}, {"mark": "12", "title": "Powers", "sub": "Meteor, Ice, Mirage and more", "kicker": "Free game", "foot": "Shuttle Clash"}, {"mark": "2v2", "title": "Online rooms", "sub": "Send a link and play", "kicker": "Free game", "foot": "Shuttle Clash"}]}, "float": [{"mark": "2v2", "title": "Online rooms", "sub": "Send a link, friends join", "kicker": "Free game", "foot": "Shuttle Clash"}, {"mark": "12", "title": "Powers", "sub": "Meteor, Ice, Mirage and more", "kicker": "Free game", "foot": "Shuttle Clash"}, {"mark": "6", "title": "CPU ladder", "sub": "From Rookie Ray to The Champ", "kicker": "Free game", "foot": "Shuttle Clash"}, {"mark": "5", "title": "Courts", "sub": "Arena, night, beach, rooftop, rain", "kicker": "Free game", "foot": "Shuttle Clash"}], "lines": ["Open the link.", "Pick your power.", "Jump for it.", "Smash."], "linesCard": {"icon": "/shuttle-clash/icon.png", "title": "Shuttle Clash", "sub": "A badminton game that runs in your browser.", "kicker": "Free game", "foot": "Free"}, "sheet": {"big": "SC", "title": "One link. <em>Game on.</em>", "label": "Made for", "items": [{"title": "The group chat", "tag": "Online rooms", "text": "Make a room and send the link or the 4-letter code. Play 1v1, 2v2 or a knockout tournament while up to 8 more friends watch.", "scene": "sh-room"}, {"title": "Five spare minutes", "tag": "Ladder", "text": "No friends around? Climb six CPU players, each with their own style, from Rookie Ray up to The Champ.", "scene": "sh-ladder"}, {"title": "Getting good", "tag": "Practice", "text": "Six drills with a coach and a step-by-step tutorial: serves, smashes, defence, footwork and a survival run that keeps speeding up.", "scene": "sh-drill"}, {"title": "\"That was in!\"", "tag": "Line challenge", "text": "The line judge can get close calls wrong. Challenge one, watch the replay, and win the point back if you were right.", "scene": "sh-call"}]}, "cta": {"label": "Play Shuttle Clash", "href": "https://shuttle-clash.pages.dev/", "icon": "/shuttle-clash/icon.png", "hideIn": ["#top", "#play"]}}</script>
+  <script defer src="/fx/fx.js"></script>
+  <script defer src="/fx/quest.js"></script>
+  <script type="module" src="/fx/app3d.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.6A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-ladder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-5h4v-5h4V5h4"/></symbol>
+    <symbol id="i-court" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 9h18M3 15h18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <div class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top" aria-label="Shuttle Clash home"><img src="/shuttle-clash/icon.png" alt="" width="32" height="32"><span>Shuttle <span>Clash</span></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/">All projects</a><a href="#watch">Video</a><a href="#features">Features</a><a href="#powers">Powers</a><a href="#ladder">Ladder</a><a href="#how">How to play</a><a href="#faq">FAQ</a>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch light or dark">
+        <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-primary" href="https://shuttle-clash.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Play now</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <a class="back" href="/">← All projects</a>
+      <h1>Badminton,<br><span>turned up.</span></h1>
+      <p class="lead">Jump, smash and drop a meteor on your friends. Shuttle Clash is a fast badminton game that runs in your browser, online or against the CPU. Free, no download, no account.</p>
+      <div class="ctas">
+        <a class="btn btn-accent" href="https://shuttle-clash.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Play now</a>
+        <a class="btn btn-ghost" href="#features">See the features</a>
+      </div>
+      <div class="meta"><span><b>Free</b></span><span>PC and phone</span><span>Keyboard, touch or controller</span><span>1v1 and 2v2</span></div>
+
+      <div class="clip" id="watch">
+        <video controls playsinline preload="metadata" poster="/shuttle-clash/clip-cover.jpg" width="1280" height="720" aria-label="25 seconds of Shuttle Clash gameplay, music only">
+          <source src="/shuttle-clash/clip.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="/shuttle-clash/clip.mp4">Download it</a>.
+        </video>
+      </div>
+      <p class="clip-note">Captured in the game, with CPU players on both sides. Music added.</p>
+    </section>
+
+    <section class="wrap" id="features">
+      <div class="center rv"><div class="eyebrow">Features</div><h2>Easy to start. <span>Hard to put down.</span></h2></div>
+      <div class="grid3">
+        <div class="card rv"><div class="ic"><svg><use href="#i-users"/></svg></div><h3>Online rooms with friends</h3><p>Send a link or a 4-letter code. Play 1v1, 2v2 or a knockout tournament, fill empty spots with easy bots, and let up to 8 more friends watch.</p></div>
+        <div class="card rv"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>12 powers</h3><p>Good hits fill your power bar. Then drop a meteor, freeze your opponent, or split the shuttle in two. Want a pure match? Switch powers off.</p></div>
+        <div class="card rv"><div class="ic"><svg><use href="#i-ladder"/></svg></div><h3>A 6-player CPU ladder</h3><p>Every opponent plays differently, from Rookie Ray who keeps it simple to The Champ who is faster than anything else in the game.</p></div>
+        <div class="card rv"><div class="ic"><svg><use href="#i-court"/></svg></div><h3>5 courts</h3><p>Arena, Night Arena, Beach, Rooftop and Rain. New ones unlock as you level up.</p></div>
+        <div class="card rv"><div class="ic"><svg><use href="#i-target"/></svg></div><h3>Drills and a tutorial</h3><p>Learn every shot step by step, then work on serves, smashes, defence and footwork, or see how long you last in Survival.</p></div>
+        <div class="card rv"><div class="ic"><svg><use href="#i-eye"/></svg></div><h3>Line challenge with replay</h3><p>Think the line judge got it wrong? Challenge the call and watch the replay. If you were right, the point is yours.</p></div>
+      </div>
+    </section>
+
+    <section class="band" id="powers">
+      <div class="wrap">
+        <div class="rv"><div class="eyebrow" style="color:#FF8A33">Powers</div><h2>Twelve ways <span>to break a rally.</span></h2>
+        <p class="lead">Good hits fill your power bar. Some powers go off with your next shot, others wait for you to press the button.</p></div>
+        <div class="powers">
+          <div class="power rv" style="--p:#ffb347"><b>Meteor</b><p>A giant leap and a burning rock from the sky.</p></div>
+          <div class="power rv" style="--p:#c38bff"><b>Phantom Drop</b><p>A fake clear that drops straight down.</p></div>
+          <div class="power rv" style="--p:#ff6bd5"><b>Mirage</b><p>Two shuttles, two spots. Only one is real.</p></div>
+          <div class="power rv" style="--p:#9dff5c"><b>Boomerang</b><p>Flies deep, then whips back to the net.</p></div>
+          <div class="power rv" style="--p:#6fb6ff"><b>Shield</b><p>Saves you once from a winning shot.</p></div>
+          <div class="power rv" style="--p:#7fe3ff"><b>Ice</b><p>Freezes your opponent for 2.5 seconds.</p></div>
+          <div class="power rv" style="--p:#3dffd0"><b>Blink</b><p>Teleports you to where the shuttle is going.</p></div>
+          <div class="power rv" style="--p:#ffd23f"><b>Giant</b><p>Grow 1.5x for longer reach and higher jumps.</p></div>
+          <div class="power rv" style="--p:#d9d0ff"><b>Time Warp</b><p>Slows the shuttle to a crawl.</p></div>
+          <div class="power rv" style="--p:#c9f3ff"><b>Gust</b><p>Blows the shuttle away from your opponent.</p></div>
+          <div class="power rv" style="--p:#ff7b5c"><b>Shrink</b><p>Your opponent gets short reach and low jumps.</p></div>
+          <div class="power rv" style="--p:#4ccf5a"><b>Long Court</b><p>Makes their court longer, so deep shots stay in.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="ladder">
+      <div class="center rv"><div class="eyebrow">CPU ladder</div><h2>Six players <span>stand in your way.</span></h2></div>
+      <ol class="rungs">
+        <li class="rv" style="--i:0"><b>Rookie Ray</b><small>Keeps it simple and lifts a lot.</small><i>1</i></li>
+        <li class="rv" style="--i:1"><b>Dash</b><small>Quick feet. Sends everything back deep.</small><i>2</i></li>
+        <li class="rv" style="--i:2"><b>Vexa</b><small>Drops, flick serves and fake smashes.</small><i>3</i></li>
+        <li class="rv" style="--i:3"><b>Blaze</b><small>Smashes hard and charges up.</small><i>4</i></li>
+        <li class="rv" style="--i:4"><b>Titan</b><small>A wall that returns everything.</small><i>5</i></li>
+        <li class="rv" style="--i:5"><b>The Champ</b><small>Faster than anything else in the game.</small><i>6</i></li>
+      </ol>
+    </section>
+
+    <section class="wrap" id="how">
+      <div class="center rv"><div class="eyebrow">How to play</div><h2>On court <span>in a minute.</span></h2></div>
+      <div class="guides">
+        <div class="card guide rv">
+          <h3>Your first match</h3>
+          <p class="sub">On a PC. On a phone, use the on-screen buttons.</p>
+          <ol>
+            <li><span>Move with <kbd>A</kbd> <kbd>D</kbd>, jump with <kbd>Space</kbd> and hit with <kbd>E</kbd>.</span></li>
+            <li><span>Hold toward the net while you hit to <b>smash</b>, away from it to <b>clear</b>, or <kbd>S</kbd> to <b>drop</b>. Hit in the air for a jump smash.</span></li>
+            <li><span>Fill your power bar with good hits. If your power needs a button, press <kbd>Q</kbd>.</span></li>
+          </ol>
+        </div>
+        <div class="card guide rv">
+          <h3>With friends</h3>
+          <p class="sub">Any mix of PCs and phones</p>
+          <ol>
+            <li><span>Open <b>Online</b> and create a room.</span></li>
+            <li><span>Send the link or the 4-letter code to your friends.</span></li>
+            <li><span>Pick 1v1, 2v2 or a tournament, fill empty spots with bots if you want, and start.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap play" id="play">
+      <div class="rv">
+        <div class="eyebrow">Play</div>
+        <h2>Your serve.</h2>
+        <p class="lead">It opens in a new tab. Nothing to install.</p>
+        <div class="ctas"><a class="btn btn-accent" href="https://shuttle-clash.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg>Play Shuttle Clash</a></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq">
+      <div class="center rv"><h2>Questions</h2></div>
+      <div class="faq">
+        <details class="rv"><summary>Is it really free?</summary><p>Yes. There is nothing to buy, no ads and no account.</p></details>
+        <details class="rv"><summary>Do I need to install anything?</summary><p>No. It runs in your browser. On a phone you can also add it to your Home Screen, so it opens full screen like an app.</p></details>
+        <details class="rv"><summary>How do I play with a friend?</summary><p>Open <b>Online</b>, create a room and send the link. Your friend opens it and joins. You pick 1v1, 2v2 or a tournament.</p></details>
+        <details class="rv"><summary>Does it work on phones?</summary><p>Yes. Turn the phone sideways and use the on-screen buttons. You can move and resize them in Settings.</p></details>
+        <details class="rv"><summary>Can I use a controller?</summary><p>Yes. Connect one to your PC and it works in the menus and in matches. You can change the buttons in Settings.</p></details>
+        <details class="rv"><summary>Can I play without powers?</summary><p>Yes. Every match has a switch for powers, and another one for stamina.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><img src="/shuttle-clash/icon.png" alt="" width="32" height="32"><span>Shuttle <span>Clash</span></span></a>
+      <nav aria-label="Footer"><a href="/">All projects</a><a href="https://shuttle-clash.pages.dev/" target="_blank" rel="noopener">Play the game</a></nav>
+      <span>© 2026 Sarath Lal</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('sv-theme', root.dataset.theme); } catch (e) {}
+    });
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+  </script>
+</body>
+</html>

@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // App pages: a glossy 3D app icon in the hero, plus a 3D scene that shows what the app does.
-// The page picks them with <html data-fx-icon="/x/icon.png" data-fx-object="vinyl|airbridge|island|platter|mic|chip">.
+// The page picks them with <html data-fx-icon="/x/icon.png" data-fx-object="vinyl|airbridge|island|platter|mic|chip|shuttle">.
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('still');
 const ICON = root.dataset.fxIcon, KIND = root.dataset.fxObject;
@@ -17,6 +17,7 @@ const CAPTIONS = {
   platter: 'Rakes out the junk. Nothing else.',
   mic: 'You talk. It types.',
   chip: 'Every sensor, read on a loop.',
+  shuttle: 'One more rally.',
 };
 
 function roundMask(r = 58) {
@@ -448,8 +449,88 @@ async function chip(s) {
   };
 }
 
+async function shuttle(s) {
+  const A = accentHex(), TEAL = 0x22d3c5;
+  const white = new THREE.MeshPhysicalMaterial({ color: 0xf4f1ea, roughness: 0.55, side: THREE.DoubleSide });
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x1b1b20, metalness: 0.4, roughness: 0.35, clearcoat: 0.8 });
+  // court
+  const court = new THREE.Group(); court.position.y = -1.7;
+  court.add(new THREE.Mesh(new RoundedBoxGeometry(7.4, 0.16, 3.2, 4, 0.07), new THREE.MeshPhysicalMaterial({ color: 0x1f8a5b, roughness: 0.5, clearcoat: 0.4 })));
+  const line = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.02, d), white); m.position.set(x, 0.09, z); court.add(m); };
+  for (const z of [-1.4, -1.15, 1.15, 1.4]) line(6.9, 0.05, 0, z);
+  for (const x of [-3.45, -1.1, 1.1, 3.45]) line(0.05, 2.85, x, 0);
+  line(2.35, 0.05, -2.28, 0); line(2.35, 0.05, 2.28, 0);
+  // net
+  const post = new THREE.CylinderGeometry(0.04, 0.05, 1.5, 12);
+  for (const z of [-1.5, 1.5]) { const p = new THREE.Mesh(post, dark); p.position.set(0, 0.75, z); court.add(p); }
+  const pts = [];
+  for (let i = 0; i <= 24; i++) { const z = -1.5 + i / 8; pts.push(0, 0.75, z, 0, 1.45, z); }
+  for (let i = 0; i <= 6; i++) { const y = 0.75 + i * 0.7 / 6; pts.push(0, y, -1.5, 0, y, 1.5); }
+  const ng = new THREE.BufferGeometry(); ng.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  const netMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 });
+  court.add(new THREE.LineSegments(ng, netMat));
+  const tape = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 3), white); tape.position.y = 1.47; court.add(tape);
+  s.onTheme = () => netMat.color.set(isLight() ? 0x333333 : 0xffffff); s.onTheme();
+  // rackets: the pivot is at the grip
+  function racket(mat) {
+    const g = new THREE.Group();
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.6, 16), dark); grip.position.y = 0.3;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.75, 12), mat); shaft.position.y = 0.95;
+    const head = new THREE.Group(); head.position.y = 1.78; head.scale.y = 1.2;
+    head.add(new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.035, 12, 60), mat));
+    const st = [];
+    for (let i = -5; i <= 5; i++) { const o = i * 0.07, h = Math.sqrt(0.42 * 0.42 - o * o); st.push(o, -h, 0, o, h, 0, -h, o, 0, h, o, 0); }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(st, 3));
+    head.add(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: 0xd8d8dc, transparent: true, opacity: 0.8 })));
+    g.add(grip, shaft, head); head.rotation.y = shaft.rotation.y = Math.PI / 2;
+    return g;
+  }
+  const mine = glossy(A); s.accentMats.push(mine);
+  const L = racket(mine), R = racket(glossy(TEAL));
+  L.position.set(-3.1, -0.9, 0.15); R.position.set(3.1, -0.9, -0.15);
+  // the shuttlecock: cork at +x (it always flies cork first)
+  const sh = new THREE.Group();
+  const cork = new THREE.Mesh(new THREE.SphereGeometry(0.17, 28, 20), mine); cork.position.x = 0.26; cork.scale.x = 1.15; sh.add(cork);
+  const fs = new THREE.Shape(); fs.moveTo(-0.018, 0); fs.lineTo(-0.075, 0.55); fs.quadraticCurveTo(0, 0.72, 0.075, 0.55); fs.lineTo(0.018, 0);
+  const fg = new THREE.ShapeGeometry(fs, 8);
+  for (let i = 0; i < 16; i++) {
+    const f = new THREE.Mesh(fg, white), h = new THREE.Group();
+    f.position.y = 0; f.rotation.z = Math.PI / 2 - 0.36; f.position.set(0.17, 0.12, 0);
+    h.add(f); h.rotation.x = i / 16 * Math.PI * 2; sh.add(h);
+  }
+  for (const [x, r] of [[0.0, 0.185], [-0.16, 0.245]]) { const b = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 40), dark); b.rotation.y = Math.PI / 2; b.position.x = x; sh.add(b); }
+  sh.scale.setScalar(1.25);
+  // a fading trail behind it
+  const trail = [];
+  for (let i = 0; i < 14; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), new THREE.MeshBasicMaterial({ color: A, transparent: true, opacity: 0.5 * (1 - i / 14), depthWrite: false })); s.accentMats.push(m.material); trail.push(m); s.spin.add(m); }
+  s.spin.add(court, L, R, sh);
+  // the rally: clear, smash, lift, drive ... [seconds, height of the arc]
+  const SHOTS = [[1.35, 1.75], [0.6, 0.28], [1.25, 1.6], [0.95, 0.9]], TOTAL = SHOTS.reduce((a, b) => a + b[0], 0);
+  const HX = 2.75, HY = 0.75;
+  function at(t, out) {
+    let u = ((t % TOTAL) + TOTAL) % TOTAL, i = 0;
+    while (u >= SHOTS[i][0]) { u -= SHOTS[i][0]; i++; }
+    const k = u / SHOTS[i][0], dir = i % 2 ? -1 : 1;
+    out.set(dir * (-HX + 2 * HX * k), HY + 4 * SHOTS[i][1] * k * (1 - k), dir * (0.15 - 0.3 * k));
+    return { i, k, u, dir };
+  }
+  const p = new THREE.Vector3(), q = new THREE.Vector3();
+  // swing: back before the hit, through at the hit, then easing home. dt = seconds from the nearest hit
+  const swing = d => d < -0.35 ? 0 : d < 0 ? -0.75 * Math.sin((d + 0.35) / 0.35 * Math.PI) + 0.35 * (d + 0.35) / 0.35 : 0.35 + 0.75 * Math.sin(Math.min(1, d / 0.5) * Math.PI) - 0.35 * Math.min(1, d / 0.5);
+  s.update = (t) => {
+    const w = at(t, p); at(t + 0.02, q);
+    if (w.k > 0.985) q.copy(p).add(new THREE.Vector3(w.dir, -0.8, 0));
+    sh.position.copy(p); sh.rotation.set(0, 0, 0);
+    sh.rotation.z = Math.atan2(q.y - p.y, q.x - p.x);
+    trail.forEach((m, i) => { const b = Math.min(w.u, (i + 1) * 0.028); at(t - b, m.position); m.scale.setScalar(1 - i / 18); });
+    const left = SHOTS[w.i][0] - w.u;                              // time to the next hit
+    const hitter = w.dir > 0 ? L : R, other = w.dir > 0 ? R : L;
+    hitter.rotation.z = -w.dir * (0.1 + swing(w.u)); other.rotation.z = w.dir * (0.1 + swing(-left));
+  };
+}
+
 function show() {
-  const build = { vinyl, airbridge, island, platter, mic, chip }[KIND];
+  const build = { vinyl, airbridge, island, platter, mic, chip, shuttle }[KIND];
   const hero = document.querySelector('.hero');
   if (!build || !hero) return;
   const sec = document.createElement('section');
@@ -460,7 +541,7 @@ function show() {
   if (ph) ph.replaceWith(sec);
   else if (watch && watch.parentNode === hero.parentNode) watch.before(sec); else hero.after(sec);
   const box = sec.firstElementChild;
-  const cfg = { vinyl: { z: 8.6, y: 3.8, idle: 0.3 }, airbridge: { z: 9.5, y: 1.2, idle: 0.2 }, island: { z: 11.5, y: 0.6, idle: 0.25 }, platter: { z: 9.2, y: 4.2, idle: 0.3 }, mic: { z: 10, y: 1.4, idle: 0.22 }, chip: { z: 9.6, y: 4.6, idle: 0.3 } }[KIND];
+  const cfg = { vinyl: { z: 8.6, y: 3.8, idle: 0.3 }, airbridge: { z: 9.5, y: 1.2, idle: 0.2 }, island: { z: 11.5, y: 0.6, idle: 0.25 }, platter: { z: 9.2, y: 4.2, idle: 0.3 }, mic: { z: 10, y: 1.4, idle: 0.22 }, chip: { z: 9.6, y: 4.6, idle: 0.3 }, shuttle: { z: innerWidth < 700 ? 14 : 10.5, y: 2.6, idle: 0.28 } }[KIND];
   const s = makeStage(box, cfg); if (!s) return;
   build(s).then(() => s.start());
 }

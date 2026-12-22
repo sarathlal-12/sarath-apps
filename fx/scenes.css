@@ -126,3 +126,22 @@
 @keyframes scType { from { width: 0; } }
 @keyframes scSel { from { width: 0; height: 0; opacity: 0; } 10% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sc *, .sc { animation: none !important; } }
+
+/* Shuttle Clash */
+.sh-seats { display: flex; align-items: center; gap: 1.4cqw; margin: .6cqw 0 1.8cqw; }
+.sh-seats i { width: 7cqw; height: 7cqw; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 3cqw; background: var(--p); color: #14100A; }
+.sh-seats b { opacity: .6; font-size: 2.4cqw; } .sh-seats .late { --d: .6s; }
+.sh-steps { inset: 0; display: flex; align-items: flex-end; gap: 1.2cqw; padding: 0 4cqw 0 23cqw; }
+.sh-steps span { flex: 1; height: var(--h); border-radius: 1.8cqw 1.8cqw 0 0; padding: 1.4cqw 0; text-align: center; font-size: 2.2cqw; font-weight: 700; background: rgba(14,14,16,.84); border: 1px solid rgba(255,255,255,.14); border-bottom: 0; }
+.sh-steps span[data-won] { background: #FF9A4D; color: #1A0D02; }
+.sh-court { left: 8%; right: 8%; bottom: 24%; height: 17%; background: #1F8A5B; border: .5cqw solid #fff; transform: perspective(60cqw) rotateX(35deg); }
+.sh-net { position: absolute; left: 50%; bottom: 40%; width: .8cqw; height: 13cqw; background: #14100A; border-top: 1cqw solid #fff; }
+.sh-zone { position: absolute; right: 8%; top: 12%; bottom: 12%; width: 18%; background: #FFD23F; animation: scPulse2 1.2s ease-in-out infinite; }
+@keyframes scPulse2 { 50% { opacity: .55; } }
+.sh-fly, .sh-line i { width: 5cqw; height: 5cqw; background: linear-gradient(90deg, #fff 62%, #FF9A4D 62%); clip-path: polygon(0 0, 62% 28%, 84% 24%, 100% 50%, 84% 76%, 62% 72%, 0 100%); }
+.sh-fly { left: 16%; top: 30%; offset-path: none; animation: shFly 2s cubic-bezier(.4,0,.8,1) infinite; }
+@keyframes shFly { 0% { left: 16%; top: 40%; transform: rotate(-20deg); } 45% { left: 46%; top: 20%; transform: rotate(10deg); } 85%, 100% { left: 77%; top: 56%; transform: rotate(48deg); } }
+.sh-line { left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(90deg, #1F8A5B 0 56%, #fff 56% 59%, #14573A 59%); }
+.sh-line i { position: absolute; left: 52%; top: 8%; transform: rotate(62deg); }
+.sh-out { color: #FF8A8A; } .sh-in { color: #7DFFB0; }
+@media (prefers-reduced-motion: reduce) { .sh-fly, .sh-zone { animation: none; } }
