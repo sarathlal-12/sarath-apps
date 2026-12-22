@@ -22,12 +22,17 @@ const APP = {
   category: 'entertainment',
   screenshots: [],
   appPermissions: {
-    entitlements: [],
+    // The widgets share a folder with the app. AltStore warns about anything missing here.
+    entitlements: ['com.apple.security.application-groups'],
     privacy: {
       NSLocalNetworkUsageDescription:
         'SpotVault connects to the SpotVault app on your PC over Wi-Fi to copy your playlists.',
       NSCameraUsageDescription: 'Scan a SpotVault code to join a Jam or link your PC.',
       NSPhotoLibraryUsageDescription: 'Pick a photo to use as a playlist cover.',
+      NSPhotoLibraryAddUsageDescription: 'SpotVault saves the listening picture you share to your photos.',
+      NSMicrophoneUsageDescription: 'SpotVault listens for a few seconds to recognise the song that is playing.',
+      NSBluetoothAlwaysUsageDescription:
+        'SpotVault uses Bluetooth to send songs to phones nearby and receive songs from them.',
     },
   },
 };
