@@ -60,3 +60,13 @@
 .fx-show-cap { position: absolute; left: 0; right: 0; top: 26px; margin: 0; text-align: center; font-size: clamp(20px, 3vw, 30px); font-weight: 800; letter-spacing: -0.03em; pointer-events: none; }
 .fx-show-hint { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; font-size: 12.5px; color: var(--grey); pointer-events: none; }
 @media (max-width: 600px) { .fx-show-in { height: 380px; border-radius: 28px; } }
+
+/* App pages: "Built with" list */
+section.wrap#built { padding-top: 96px; padding-bottom: 60px; }
+.fx-built { list-style: none; margin: 40px auto 0; padding: 0; max-width: 860px; }
+.fx-built li { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.fx-built li:first-child { border-top: 0; }
+.fx-built b { justify-self: start; padding: 7px 14px; border-radius: 99px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+.fx-built span { color: var(--muted); font-size: 16px; line-height: 1.5; }
+@media (max-width: 600px) { .fx-built li { grid-template-columns: minmax(0, 1fr); gap: 8px; } }

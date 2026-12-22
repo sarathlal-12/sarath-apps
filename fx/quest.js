@@ -232,6 +232,7 @@
           '<div class="q-pic' + (SCENES[it.scene] ? ' has-sc' : '') + '">' + (SCENES[it.scene] ? '<div class="sc" aria-hidden="true">' + SCENES[it.scene] + '</div>' : it.icon ? '<img src="' + it.icon + '" alt="">' : '') + (it.tag ? '<i>' + esc(it.tag) + '</i>' : '') + '</div>' +
           '<p class="q-text">' + esc(it.text) + '</p>' +
           (it.chips ? '<div class="q-chips">' + it.chips.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' : '') +
+          (it.stack ? '<p class="q-stack"><b>Built with</b> ' + esc(it.stack) + '</p>' : '') +
           (it.href ? '<span class="q-go">' + esc(it.go || 'Open') + ' <span aria-hidden="true">→</span></span>' : '') +
           '</' + tag + '>';
       }).join('') + '</div></div></section>');

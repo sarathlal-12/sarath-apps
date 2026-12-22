@@ -97,6 +97,7 @@
 .q-text { margin: 0; color: #55524D; font-size: 15.5px; }
 .q-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .q-chips span { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 99px; background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.08); color: #333; }
+.q-stack { margin: 2px 0 0; font-size: 13.5px; color: #66635E; } .q-stack b { color: #333; font-weight: 600; margin-right: 4px; }
 .q-go { font-weight: 700; font-size: 15px; color: color-mix(in srgb, var(--c) 70%, #000); }
 .q-go span { display: inline-block; transition: transform .3s; }
 .q-item:hover .q-go span { transform: translateX(4px); }
